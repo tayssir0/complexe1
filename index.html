@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complexe Jeunes Gabès</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --dark-green: #0a3d24;
+            --light-green: #125c38;
+            --accent-green: #1b8551;
+            --white: #ffffff;
+            --off-white: #f4f7f5;
+            --gray: #666666;
+            --light-gray: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--dark-green);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Main Split Layout Container */
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Left Side: Welcoming Phrase & Multimedia Showcase */
+        .left-side {
+            flex: 1;
+            background-color: var(--dark-green);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4% 6%;
+            position: relative;
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            border-left: 4px solid var(--white);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* New Media Showcase Wrapper */
+        .media-showcase {
+            width: 100%;
+            max-width: 550px;
+            margin: 20px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .media-showcase video, .media-showcase img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-content {
+            margin-top: auto;
+        }
+
+        .hero-phrase {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-subphrase {
+            font-size: 1.05rem;
+            opacity: 0.8;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        /* Right Side: Interactive Portal Entry */
+        .right-side {
+            flex: 1;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5%;
+            border-top-left-radius: 40px;
+            border-bottom-left-radius: 40px;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .card-wrapper {
+            width: 100%;
+            max-width: 450px;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .right-side h2 {
+            color: var(--dark-green);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .right-side p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Universal Forms Styling */
+        .portal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark-green);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--light-green);
+        }
+
+        /* Secondary Action Link Trigger */
+        .form-toggle-text {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        .form-toggle-text span {
+            color: var(--accent-green);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Club List Styling (Post-Access) */
+        .club-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .club-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            border: 2px solid var(--dark-green);
+            border-radius: 12px;
+            color: var(--dark-green);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: left;
+        }
+
+        .club-item:hover {
+            background-color: var(--dark-green);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(10, 61, 36, 0.2);
+        }
+
+        .club-icon {
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            display: inline-block;
+            width: 100%;
+            padding: 16px;
+            background-color: var(--dark-green);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            margin-top: 5px;
+        }
+
+        .btn-action:hover {
+            background-color: var(--light-green);
+        }
+
+        /* Switch utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-side {
+                padding: 40px 30px;
+                min-height: auto;
+                gap: 25px;
+            }
+
+            .media-showcase {
+                max-width: 100%;
+                height: 220px;
+            }
+
+            .hero-phrase {
+                font-size: 2.1rem;
+            }
+
+            .right-side {
+                border-top-left-radius: 30px;
+                border-top-right-radius: 30px;
+                border-bottom-left-radius: 0;
+                padding: 45px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <section class="left-side">
+            <div class="brand-name">Complexe Jeunes Gabès</div>
+            
+            <div class="media-showcase">
+                <video autoplay loop muted playsinline poster="">
+                    <source src="assets/students-coding.mp4" type="video/mp4">
+                    <img src="" alt="Students learning and coding in Gabès">
+                </video>
+            </div>
+            
+            <div class="hero-content">
+                <h1 class="hero-phrase">Où la réflexion, le code et les cultures se rencontrent.</h1>
+                <p class="hero-subphrase">
+                    Un espace dynamique dédié à la jeunesse de Gabès pour façonner l'avenir, maîtriser de nouvelles compétences et libérer le potentiel créatif.
+                </p>
+            </div>
+        </section>
+
+        <section class="right-side">
+            
+            <div id="loginCard" class="card-wrapper">
+                <h2>Bienvenue au Complexe</h2>
+                <p>Identifiez-vous pour accéder à votre espace personnalisé et vos clubs.</p>
+                
+                <form class="portal-form" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group">
+                        <label for="loginUser">Nom d'utilisateur ou Email</label>
+                        <input type="text" id="loginUser" placeholder="Ex: amine_gabes" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-action">Entrer Dans L'espace</button>
+                </form>
+                
+                <p class="form-toggle-text">
+                    Nouveau ici ? <span onclick="toggleCards('loginCard', 'registerCard')">Créer un compte</span>
+                </p>
+            </div>
+
+            <div id="registerCard" class="card-wrapper hidden">
+                <h2>Rejoindre la Communauté</h2>
+                <p>Inscrivez-vous pour rejoindre l'un des espaces d'apprentissage du Complexe.</p>
+                
+                <form class="portal-form" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group">
+                        <label for="regName">Nom Complet</label>
+                        <input type="text" id="regName" placeholder="Ex: Amine Ben Ali" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Adresse Email</label>
+                        <input type="email" id="regEmail" placeholder="nom@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Créer un mot de passe</label>
+                        <input type="password" id="regPassword" placeholder="Minimum 8 caractères" required>
+                    </div>
+                    <button type="submit" class="btn-action">S'inscrire Maintenant</button>
+                </form>
+                
+                <p class="form-toggle-text">
+                    Déjà inscrit ? <span onclick="toggleCards('registerCard', 'loginCard')">Se connecter</span>
+                </p>
+            </div>
+
+            <div id="activitiesCard" class="card-wrapper hidden">
+                <h2>Vos Activités Disponibles</h2>
+                <p>Félicitations, vous êtes connecté ! Choisissez un club ci-dessous pour commencer à explorer.</p>
+                
+                <div class="club-list">
+                    <a href="#" class="club-item">
+                        <span class="club-icon">♟️</span> Chess Club (Échecs)
+                    </a>
+                    <a href="#" class="club-item">
+                        <span class="club-icon">💻</span> Web Dev Club (Développement)
+                    </a>
+                    <a href="#" class="club-item">
+                        <span class="club-icon">🗣️</span> Language Club (Langues)
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        // Switch view between Log In card and Sign Up card
+        function toggleCards(hideId, showId) {
+            document.getElementById(hideId).classList.add('hidden');
+            document.getElementById(showId).classList.remove('hidden');
+        }
+
+        // Logic processing login/signup submission to show activities card
+        function handleAuthSubmit(event) {
+            event.preventDefault(); 
+            
+            // Hide whichever card is currently active (Login or Register)
+            document.getElementById('loginCard').classList.add('hidden');
+            document.getElementById('registerCard').classList.add('hidden');
+            
+            // Unveil the dynamic clubs panel
+            document.getElementById('activitiesCard').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
